@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Appointment Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="logo">Web Tasks</div>
+        <nav class="nav-buttons">
+            <a href="index.html" class="btn btn-nav">Home</a>
+            <a href="travels.html" class="btn btn-nav">Misr Travels</a>
+            <a href="appointment.html" class="btn btn-nav active">Doctor Appointment</a>
+        </nav>
+    </header>
+
+    <main class="appointment-page">
+        <div class="appointment-container">
+            <div class="doctor-image-wrapper">
+                <img src="images/dr.avif" alt="Doctor Image" class="doctor-img">
+            </div>
+
+            <div class="form-wrapper">
+                <h2 class="form-title">Doctor Appointment Form</h2>
+                <hr class="title-underline">
+
+                <form action="#" method="POST" class="appointment-form">
+
+                    <div class="form-group">
+                        <label for="app-date">Appointment Date</label>
+                        <input type="date" id="app-date" name="app-date">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="app-time">Appointment Time</label>
+                        <input type="time" id="app-time" name="app-time">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Name</label>
+                        <div class="inline-inputs">
+                            <input type="text" name="first_name" placeholder="First">
+                            <input type="text" name="last_name" placeholder="Last">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="gender" value="Male"> Male</label>
+                            <label><input type="radio" name="gender" value="Female"> Female</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone" placeholder="####">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Address</label>
+                        <div class="inline-inputs">
+                            <input type="text" name="city" placeholder="city">
+                            <input type="text" name="state" placeholder="state">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="query">Your Query</label>
+                        <textarea id="query" name="query" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Appointment Type</label>
+                        <div class="checkbox-wrapper">
+                            <p class="checkbox-instruction">Select which appointment type(s) you require</p>
+                            <label><input type="checkbox" name="type[]" value="cervix" checked> Cervix checkup</label>
+                            <label><input type="checkbox" name="type[]" value="heart" checked> Heart checkup</label>
+                            <label><input type="checkbox" name="type[]" value="eye"> Eye check-up</label>
+                            <label><input type="checkbox" name="type[]" value="hearing"> Hearing Test</label>
+                        </div>
+                    </div>
+
+                    <div class="form-action">
+                        <button type="submit" class="btn-submit">Send</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>

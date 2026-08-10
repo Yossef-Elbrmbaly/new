@@ -1,0 +1,567 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/*NAVIGATION*/
+.main-header {
+    height: 60px;
+    background-color: #0b1a30;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    .logo {
+        color: #c59d5f;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .nav-buttons {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .btn {
+        text-decoration: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        font-weight: bold;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+
+    .btn-nav {
+        background-color: transparent;
+        color: #ffffff;
+        border: 1px solid #c59d5f;
+    }
+
+    .btn-nav:hover,
+    .btn-nav.active {
+        background-color: #c59d5f;
+
+        color: #0b1a30;
+    }
+}
+
+/*HOME*/
+.hero-section {
+    min-height: calc(100vh - 60px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #0b1a30 0%, #1e3a5f 100%);
+    color: white;
+    text-align: center;
+
+    .hero-content {
+
+        h1 {
+            font-size: clamp(24px, 4vw, 36px);
+            margin-bottom: 15px;
+            color: #c59d5f;
+        }
+
+        p {
+            font-size: clamp(14px, 2vw, 18px);
+            margin-bottom: 25px;
+            color: #d1d5db;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.92;
+        }
+
+        .btn-primary {
+            background-color: #c59d5f;
+            color: #0b1a30;
+        }
+
+        .btn-secondary {
+            background-color: #007bff;
+            color: white;
+        }
+    }
+}
+
+/*MISR TRAVELS*/
+.travels-page {
+    width: 100%;
+    min-height: calc(100vh - 60px);
+    background-color: #0f1c2e;
+    color: #a3b8cc;
+    padding: 28px 6px 10px;
+    display: flex;
+    flex-direction: column;
+
+    .travels-header {
+        margin-bottom: 16px;
+
+        h1 {
+            color: #c59d5f;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #8a9ba8;
+        }
+    }
+
+    .places-grid {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: 8px;
+        min-height: 0;
+
+        .place-card {
+            display: flex;
+            width: 100%;
+            min-height: 0;
+            background-color: #3b5998;
+            overflow: hidden;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease;
+
+            &:hover {
+                transform: translateY(-3px);
+            }
+
+            .place-text {
+                flex: 1.2;
+                padding: 8px 5px;
+                color: #000;
+                font-family: "Courier New", Courier, monospace;
+                font-size: 16px;
+                font-weight: bold;
+                line-height: 1.2;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: 2px;
+                overflow: hidden;
+
+                p {
+                    margin: 0;
+                }
+
+                .price {
+                    margin-top: 2px;
+                }
+
+            }
+
+            .place-image {
+                flex: 1;
+                min-width: 0;
+                height: 100%;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    display: block;
+                    object-fit: cover;
+                }
+            }
+        }
+    }
+}
+
+/*DOCTOR APPOINTMENT*/
+.appointment-page {
+    width: 100%;
+    min-height: calc(100vh - 60px);
+    background-color: white;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .appointment-container {
+        width: 100%;
+        max-width: 1000px;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+
+        .doctor-image-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            .doctor-img {
+                width: 100%;
+                max-width: 315px;
+                height: auto;
+                object-fit: contain;
+                border-radius: 10px;
+            }
+        }
+
+        .form-wrapper {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            .form-title {
+                font-size: 30px;
+                font-weight: bold;
+                color: #000;
+                margin-bottom: 5px;
+            }
+
+            .title-underline {
+                width: 100%;
+                height: 2px;
+                border: none;
+                background-color: red;
+                margin-bottom: 30px;
+            }
+
+            .appointment-form {
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+
+                .form-group {
+                    display: flex;
+                    align-items: center;
+
+                    >label:first-child {
+                        width: 105px;
+                        flex-shrink: 0;
+                        color: #000;
+                        font-size: 15px;
+                    }
+
+                    input[type="text"],
+                    input[type="date"],
+                    input[type="time"],
+                    input[type="tel"],
+                    textarea {
+                        padding: 3px 5px;
+                        border: 1px solid #767676;
+                        border-radius: 0;
+                        font-size: 13px;
+                    }
+
+                    input[type="date"],
+                    input[type="time"] {
+                        width: 116px;
+                    }
+
+                    input[type="tel"] {
+                        width: 177px;
+                    }
+
+                    .inline-inputs {
+                        display: flex;
+                        gap: 20px;
+                        width: 100%;
+                        max-width: 375px;
+
+                        input {
+                            width: 100%;
+                            min-width: 0;
+                        }
+                    }
+
+                    .radio-group {
+                        display: flex;
+                        align-items: center;
+                        gap: 0;
+
+                        label {
+                            font-size: 14px;
+                            display: flex;
+                            align-items: center;
+                        }
+                    }
+
+                    textarea {
+                        width: 315px;
+                        height: 66px;
+                        resize: none;
+                    }
+
+                    .checkbox-wrapper {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 3px;
+
+                        .checkbox-instruction {
+                            font-size: 14px;
+                            margin-bottom: 1px;
+                        }
+
+                        label {
+                            font-size: 14px;
+                            display: flex;
+                            align-items: center;
+                            gap: 4px;
+                        }
+                    }
+                }
+
+                .form-action {
+                    padding-left: 105px;
+                    margin-top: 3px;
+
+                    .btn-submit {
+                        background-color: #e9e9e9;
+                        border: 1px solid #767676;
+                        padding: 5px 14px;
+                        cursor: pointer;
+                        font-size: 13px;
+                        border-radius: 3px;
+                        transition: background-color 0.2s ease;
+                    }
+
+                    .btn-submit:hover {
+                        background-color: #dcdcdc;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/*TABLET*/
+@media (max-width: 900px) {
+
+    .appointment-container {
+        gap: 15px;
+    }
+
+    .doctor-img {
+        max-width: 320px;
+    }
+
+    .form-title {
+        font-size: 25px;
+    }
+
+    .form-group>label:first-child {
+        width: 95px;
+    }
+
+    .form-action {
+        padding-left: 95px;
+    }
+
+    .form-group .inline-inputs {
+        max-width: 100%;
+    }
+}
+
+
+/*MOBILE*/
+
+@media (max-width: 768px) {
+
+    .main-header {
+        height: auto;
+        min-height: 60px;
+        padding: 10px 15px;
+        gap: 10px;
+    }
+
+    .main-header .logo {
+        font-size: 18px;
+    }
+
+    .nav-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 6px;
+    }
+
+    .btn-nav {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+
+    .travels-page {
+        min-height: 100vh;
+
+        padding: 20px 10px;
+    }
+
+    .travels-header {
+        margin-bottom: 15px;
+    }
+
+    .travels-header h1 {
+        font-size: 24px;
+
+        margin-bottom: 10px;
+    }
+
+    .travels-header .subtitle {
+        font-size: 13px;
+    }
+
+    .places-grid {
+        grid-template-columns: 1fr;
+
+        grid-template-rows: repeat(6, 160px);
+
+        gap: 10px;
+    }
+
+    .place-card {
+        min-height: 160px;
+    }
+
+    .appointment-page {
+        min-height: 100vh;
+
+        padding: 25px 15px;
+
+        align-items: flex-start;
+    }
+
+    .appointment-container {
+        height: auto;
+
+        flex-direction: column;
+
+        gap: 20px;
+    }
+
+    .doctor-image-wrapper {
+        display: none;
+    }
+
+    .form-wrapper {
+        width: 100%;
+
+        height: auto;
+    }
+
+    .form-title {
+        font-size: 22px;
+    }
+
+    .title-underline {
+        margin-bottom: 20px;
+    }
+
+    .appointment-form {
+        gap: 12px;
+    }
+
+    .form-group {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 5px;
+    }
+
+    .form-group>label:first-child {
+        width: auto;
+    }
+
+    .form-group input[type="date"],
+    .form-group input[type="time"],
+    .form-group input[type="tel"] {
+        width: 100%;
+    }
+
+    .inline-inputs {
+        flex-direction: column;
+
+        gap: 8px;
+    }
+
+    .form-group .inline-inputs {
+        max-width: 100%;
+    }
+
+    textarea {
+        width: 100%;
+
+        height: 80px;
+    }
+
+    .form-action {
+        padding-left: 0;
+    }
+
+    .btn-submit {
+        width: 100%;
+
+        padding: 10px;
+    }
+}
+
+/*SMALL MOBILE*/
+@media (max-width: 480px) {
+
+    .places-grid {
+        grid-template-rows: repeat(6, 145px);
+    }
+
+    .place-card {
+        min-height: 145px;
+    }
+
+    .place-text {
+        font-size: 10px;
+
+        padding: 6px 4px;
+    }
+
+    .appointment-page {
+        padding: 20px 12px;
+    }
+
+    .form-title {
+        font-size: 20px;
+    }
+}
